@@ -55,7 +55,10 @@ MODEL_NAME = os.environ.get("LLM_MODEL", "gpt-4.1-mini")
 AGENT_API_KEY        = os.environ.get("AGENT_API_KEY", "changeme-secret")
 SAFETY_AGENT_URL     = os.environ.get("SAFETY_AGENT_URL", "http://localhost:8002")
 TRANSLATOR_AGENT_URL = os.environ.get("TRANSLATOR_AGENT_URL", "http://localhost:8003")
-AGENT_PUBLIC_URL = os.environ.get( "ORCHESTRATOR_PUBLIC_URL", "https://calamity-reviving-prefix.ngrok-free.dev")
+AGENT_PUBLIC_URL = os.environ.get(
+    "ORCHESTRATOR_PUBLIC_URL",
+    "https://dischargecopilot-production.up.railway.app",
+)
 
 AGENT_CARD = {
     "name": "Discharge Copilot",
@@ -542,5 +545,5 @@ async def invoke(req: OrchestratorRequest, x_api_key: str = Header(default=None)
 
 if __name__ == "__main__":
     import uvicorn
-    port = int(os.environ.get("ORCHESTRATOR_PORT", 8001))
+    port = int(os.environ.get("PORT") or os.environ.get("ORCHESTRATOR_PORT", 8001))
     uvicorn.run("agent:app", host="0.0.0.0", port=port, reload=True)
